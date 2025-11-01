@@ -1,0 +1,34 @@
+{
+  "manifest_version": 3,
+  "name": "TransPop - 翻訳ポップアップ",
+  "version": "1.0.0",
+  "description": "選択したテキストをCtrl+Shift+Xで翻訳します（Ollama使用）",
+  "permissions": [
+    "activeTab",
+    "scripting"
+  ],
+  "host_permissions": [
+    "http://localhost/*",
+    "http://127.0.0.1/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "css": ["popup.css"],
+      "run_at": "document_end"
+    }
+  ],
+  "commands": {
+    "translate": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+X",
+        "windows": "Ctrl+Shift+X"
+      },
+      "description": "選択したテキストを翻訳"
+    }
+  }
+}

@@ -1,0 +1,84 @@
+/* ポップアップウィンドウのスタイル */
+
+.transpop-popup {
+  position: absolute;
+  min-width: 300px;
+  max-width: 500px;
+  background: white;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  z-index: 2147483647; /* 最大のz-index */
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.transpop-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 12px;
+  background: #f5f5f5;
+  border-bottom: 1px solid #e0e0e0;
+  border-radius: 8px 8px 0 0;
+}
+
+.transpop-title {
+  font-weight: 600;
+  color: #333;
+}
+
+.transpop-close {
+  background: none;
+  border: none;
+  font-size: 20px;
+  color: #666;
+  cursor: pointer;
+  padding: 0;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  transition: background 0.2s;
+}
+
+.transpop-close:hover {
+  background: #e0e0e0;
+  color: #333;
+}
+
+.transpop-content {
+  padding: 12px;
+  color: #333;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+}
+
+.transpop-loading .transpop-content {
+  color: #666;
+  font-style: italic;
+}
+
+/* ローディングアニメーション */
+.transpop-loading .transpop-content::after {
+  content: "";
+  animation: transpop-dots 1.5s infinite;
+}
+
+@keyframes transpop-dots {
+  0%, 20% {
+    content: "";
+  }
+  40% {
+    content: ".";
+  }
+  60% {
+    content: "..";
+  }
+  80%, 100% {
+    content: "...";
+  }
+}
